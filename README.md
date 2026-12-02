@@ -1,30 +1,62 @@
-## Sistema de Agendamentos
-Sistema Web de agendamento de atendimentos feito com Django, que impede dois clientes no mesmo dia e horário.
-## Tecnologias
-- Python
-- Django
-- SQLite
-  ## Funcionalidades
-  - Cadastro de agendamentos (nome do cliente, data, horário e serviço)
-  - Bloqueio de agendamentos duplicados no mesmo dia e horário
-  - Painel administrativo do Django
-    ## Como rodar
-    1. Clone o repositório
-    2. Crie e ative o ambiente virtual:
-    py -m venv venv
-    venv\Scripts\activate
-    3. Instale o Django:
-    pip install django
-    4. Crie o banco de dados:
-    py manage.py migrate
-    5. Crie um usuário administrador:
-    py manage.py creatsuperuser
-    6. Rode o servidor:
-    py manage.py runserver
-    7. Acesse http://127.0.0.1:8000/admin
-    ## Próximos passos
-    - Tela de cadastro para o cliente (fora do admin)
-    - Login de usuários
-    - Deploy online
-      ## Autoria
-      - Vitória Santos (https://www.linkedin.com/in/vitoria-santos-217332270/)
+#### Sistema de Agendamentos (Django)
+
+Aplicação web desenvolvida em Python e Django para gerenciar horários, clientes e agendamentos de forma organizada, evitando conflitos de agenda. 
+
+#### Funcionalidades
+
+* Cadastro e autenticação de usuários.
+* Criação, edição e cancelamento de agendamentos.
+* Validação de disponibilidade de horários.
+* Painel administrativo nativo do Django para gestão completa dos registros.
+
+#### Tecnologias Utilizadas
+
+* **Back-end:** Python, Django
+* **Front-end:** HTML5, CSS3
+* **Banco de Dados:** SQLite / PostgreSQL
+
+#### Como rodar o projeto localmente
+
+1. Clone o repositório: 
+
+bash
+
+git clone https://github.com/vitoriasantos03-web/sistema-de-agendamentos-django.git
+
+Use o código com cuidado.
+
+Copiar o texto do código para a área de transferência.
+2. Acesse a pasta e crie um ambiente virtual: 
+
+bash
+
+cd sistema-de-agendamentos-django
+python -m venv venv
+
+Use o código com cuidado.
+
+Copiar o texto do código para a área de transferência.
+3. Ative o ambiente virtual e instale as dependências: 
+
+bash
+
+# Windows
+venv\Scripts\activate
+# Linux/Mac
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+Use o código com cuidado.
+
+Copiar o texto do código para a área de transferência.
+4. Execute as migrações e inicie o servidor: 
+
+bash
+
+python manage.py migrate
+python manage.py runserver
+
+Use o código com cuidado.
+
+Copiar o texto do código para a área de transferência.
