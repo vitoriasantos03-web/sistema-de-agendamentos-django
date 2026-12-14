@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,10 +21,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-dz-4k+q=%pbu_%8&bi*j1k7=fhs*bf%n%q!v$k0lsz$11dq1#4'
+# A chave real deve vir da variável de ambiente DJANGO_SECRET_KEY.
+# O valor abaixo é apenas um placeholder óbvio de desenvolvimento local:
+# nunca use em produção.
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-placeholder-apenas-para-desenvolvimento-local",
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DJANGO_DEBUG=False desliga o modo de depuração (obrigatório em produção).
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").strip().lower() in ("1", "true", "yes")
 
 ALLOWED_HOSTS = []
 
@@ -126,3 +134,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# Autenticação
+# Páginas de agendamento exigem login; após entrar, o usuário vai para a lista.
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "listar_agendamentos"
+LOGOUT_REDIRECT_URL = "login"
