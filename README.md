@@ -1,62 +1,31 @@
-#### Sistema de Agendamentos (Django)
+# Sistema de Agendamentos (Django)
 
-Aplicação web desenvolvida em Python e Django para gerenciar horários, clientes e agendamentos de forma organizada, evitando conflitos de agenda. 
+Aplicação web em Python e Django para gerenciar agendamentos de clientes, com proteção contra conflito de horário: o banco de dados impede dois agendamentos no mesmo dia e horário.
 
-#### Funcionalidades
+## Funcionalidades
 
-* Cadastro e autenticação de usuários.
-* Criação, edição e cancelamento de agendamentos.
-* Validação de disponibilidade de horários.
-* Painel administrativo nativo do Django para gestão completa dos registros.
+- Cadastro de agendamento com cliente, serviço, data e horário
+- Listagem de agendamentos
+- Edição e exclusão de agendamentos
+- Validação de conflito de dia e horário no banco de dados
+- Painel administrativo nativo do Django
 
-#### Tecnologias Utilizadas
+## Tecnologias
 
-* **Back-end:** Python, Django
-* **Front-end:** HTML5, CSS3
-* **Banco de Dados:** SQLite / PostgreSQL
+- Python e Django
+- HTML e CSS
+- SQLite
 
-#### Como rodar o projeto localmente
+## Como rodar
 
-1. Clone o repositório: 
-
-bash
-
+```bash
 git clone https://github.com/vitoriasantos03-web/sistema-de-agendamentos-django.git
-
-Use o código com cuidado.
-
-Copiar o texto do código para a área de transferência.
-2. Acesse a pasta e crie um ambiente virtual: 
-
-bash
-
 cd sistema-de-agendamentos-django
 python -m venv venv
-
-Use o código com cuidado.
-
-Copiar o texto do código para a área de transferência.
-3. Ative o ambiente virtual e instale as dependências: 
-
-bash
-
-# Windows
-venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-
+source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-Use o código com cuidado.
-
-Copiar o texto do código para a área de transferência.
-4. Execute as migrações e inicie o servidor: 
-
-bash
-
 python manage.py migrate
 python manage.py runserver
+```
 
-Use o código com cuidado.
-
-Copiar o texto do código para a área de transferência.
+Depois abra http://127.0.0.1:8000 no navegador.
