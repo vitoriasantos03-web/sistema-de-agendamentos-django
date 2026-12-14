@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Agendamentos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e5e9f0;
+        }
+        .header { background: #111827; color: white; padding: 24px 28px; }
+        .header h1 { font-size: 22px; }
+        .header p { font-size: 13px; color: #9ca3af; margin-top: 4px; }
+        .form-body { padding: 24px 28px 28px; }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #374151;
+            margin: 16px 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        label:first-child { margin-top: 0; }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #f9fafb;
+            outline: none;
+        }
+        input:focus { border-color: #111827; background: white; }
+        .btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn:hover { background: #000; }
+        .erro {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>Entrar</h1>
+            <p>Faça login para gerenciar os agendamentos</p>
+        </div>
+        <div class="form-body">
+            {% if form.errors %}
+                <div class="erro">Usuário ou senha incorretos. Tente novamente.</div>
+            {% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                <label for="id_username">Usuário</label>
+                <input type="text" name="username" id="id_username" autocomplete="username" required autofocus>
+
+                <label for="id_password">Senha</label>
+                <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
