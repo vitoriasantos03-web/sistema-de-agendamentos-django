@@ -61,6 +61,28 @@
         }
         .nome { font-size: 17px; font-weight: 700; color: #111827; }
         .info { font-size: 14px; color: #6b7280; margin-top: 3px; }
+        .acoes { display: flex; gap: 8px; align-items: center; }
+        .btn-editar {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            color: #111827;
+            padding: 8px 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .btn-sair {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
         .btn-excluir {
             background: #fff;
             border: 1px solid #fecaca;
@@ -88,7 +110,13 @@
                 <h1>Agendamentos</h1>
                 <p>Gestão de horários - {{ agendamentos|length }} agendamento(s)</p>
             </div>
-            <a href="{% url 'agendar' %}" class="btn-novo">+ Novo</a>
+            <div class="acoes">
+                <a href="{% url 'agendar' %}" class="btn-novo">+ Novo</a>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-sair">Sair</button>
+                </form>
+            </div>
         </div>
 
         {% if agendamentos %}
@@ -99,7 +127,10 @@
                         <div class="nome">{{ agendamento.nome_cliente }}</div>
                         <div class="info">📅 {{ agendamento.data|date:"d/m/Y" }} &nbsp; • &nbsp; 🕒 {{ agendamento.horario|time:"H:i" }}</div>
                     </div>
-                    <a href="{% url 'excluir_agendamento' agendamento.id %}" class="btn-excluir">Excluir</a>
+                    <div class="acoes">
+                        <a href="{% url 'editar_agendamento' agendamento.id %}" class="btn-editar">Editar</a>
+                        <a href="{% url 'excluir_agendamento' agendamento.id %}" class="btn-excluir">Excluir</a>
+                    </div>
                 </div>
             {% endfor %}
         {% else %}
